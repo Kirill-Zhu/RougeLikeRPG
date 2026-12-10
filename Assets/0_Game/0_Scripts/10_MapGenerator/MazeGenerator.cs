@@ -87,6 +87,7 @@ public class MazeGenerator : MonoBehaviour {
                 availableDoors.Remove(doorTransform);
             else {// If boss room was not placed - regenarate
                 GenerateDungeon();
+                return;
             }
             
         }
@@ -224,6 +225,8 @@ public class MazeGenerator : MonoBehaviour {
         spawnedRooms.Clear();
         availableDoors.Clear();
         roomsList.Clear();
+
+        Debug.Log($"Dungeon cleared. Rooms: {spawnedRooms.Count}");
     }
 
     [ContextMenu("Combine meshes")]

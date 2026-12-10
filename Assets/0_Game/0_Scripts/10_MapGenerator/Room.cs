@@ -1,4 +1,4 @@
-using System.Collections.Generic; 
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -15,7 +15,7 @@ public class Room : MonoBehaviour {
     // Addressables
     readonly string adress = "Map/Portal";
 
-   
+
     private List<AsyncOperationHandle<GameObject>> activeHandles = new List<AsyncOperationHandle<GameObject>>();
 
     private void Awake() {
@@ -36,6 +36,15 @@ public class Room : MonoBehaviour {
     }
 
     public void GenerateProps() {
+
+
+        Debug.Log(
+     $"Room: {name} | " +
+     $"Parent: {transform.parent.name} | " +
+     $"Active: {gameObject.activeInHierarchy} | " +
+     $"ChildCount: {transform.childCount}"
+ );
+
         if (propsGenerator != null)
             propsGenerator.GenerateProps();
         else {
@@ -56,7 +65,7 @@ public class Room : MonoBehaviour {
     [ContextMenu("Generate portals")]
     public void GeneratePortals() {
         for (int i = 0; i < spawnTransformArray.Length; i++) {
-       
+
             var handle = Addressables.InstantiateAsync(adress, spawnTransformArray[i].position, spawnTransformArray[i].rotation);
             activeHandles.Add(handle);
 

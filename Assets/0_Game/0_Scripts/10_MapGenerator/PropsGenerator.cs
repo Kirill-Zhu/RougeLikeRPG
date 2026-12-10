@@ -22,7 +22,12 @@ public class PropsGenerator : MonoBehaviour {
             obj.transform.position = propsPositionArray[randomPosIndex].position;
             obj.transform.rotation = propsPositionArray[randomPosIndex].rotation;
             obj.transform.SetParent(transform);
-            generatedProps.Add(obj);    
+            generatedProps.Add(obj);
+
+            Debug.Log(
+    $"Prop: {obj.name} | " +
+    $"Position: {obj.transform.position} | " +
+    $"Parent: {obj.transform.parent.name}");
         }
     }
 
